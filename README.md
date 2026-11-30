@@ -28,4 +28,5 @@ Postman, мобильное тестирование
 ## Контакты
 
 Санкт-Петербург · Telegram: https://t.me/better_call_Maxxx · kadetkirilenko@rambler.ru
+
 Открыт к стажировкам и junior-позициям
