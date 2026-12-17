@@ -1,0 +1,102 @@
+{
+  "info": {
+    "name": "Учебный API",
+    "description": "Коллекция проверок локального учебного API (localhost:8002)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8002" },
+    { "key": "userToken", "value": "tok-user-1" },
+    { "key": "adminToken", "value": "tok-admin-1" }
+  ],
+  "item": [
+    {
+      "name": "Список товаров",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/products?limit=5&skip=5"
+      }
+    },
+    {
+      "name": "Товар по id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/products/5"
+      }
+    },
+    {
+      "name": "Несуществующий товар",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/products/999"
+      }
+    },
+    {
+      "name": "Нечисловой id (дефект)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/products/abc"
+      }
+    },
+    {
+      "name": "Логин пользователя",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"test\", \"password\": \"test123\"}"
+        },
+        "url": "{{baseUrl}}/login"
+      }
+    },
+    {
+      "name": "Логин админа",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"admin\", \"password\": \"admin123\"}"
+        },
+        "url": "{{baseUrl}}/login"
+      }
+    },
+    {
+      "name": "Профиль",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            { "key": "token", "value": "{{userToken}}", "type": "string" }
+          ]
+        },
+        "url": "{{baseUrl}}/profile"
+      }
+    },
+    {
+      "name": "Админ: список пользователей",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            { "key": "token", "value": "{{adminToken}}", "type": "string" }
+          ]
+        },
+        "url": "{{baseUrl}}/admin/users"
+      }
+    }
+  ]
+}
